@@ -7,7 +7,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MARCHÉ 241">
-<link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="/manifest.json">
+<!-- PWA-META-START -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="MARCHÉ 241">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MARCHÉ 241">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<!-- PWA-META-END -->
 <title>MARCHÉ 241 — Marketplace Sécurisée du Gabon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -342,6 +352,19 @@ dl.kv dd{margin:0;text-align:right;font-weight:700}
   border:1.5px solid #F59E0B;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
+/* APP-FEEL-START */
+html, body {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+button, .tabs a, .chip, .card { user-select: none; -webkit-user-select: none; }
+#btn-install-app {
+  background: linear-gradient(135deg, #0E9F52, #0A6E38);
+  border-color: #6EE7B7;
+  color: #fff;
+}
+/* APP-FEEL-END */
 </style>
 </head>
 <body>
@@ -837,5 +860,52 @@ window.addEventListener('hashchange',()=>{closeSheet();render();window.scrollTo(
 render();
 })();
 </script>
+<!-- PWA-INSTALL-JS-START -->
+<script>
+(function(){
+  const btn = document.getElementById('btn-install-app');
+  if(!btn) return;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if(isStandalone){ btn.style.display = 'none'; return; }
+
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    btn.style.display = 'inline-flex';
+  });
+  window.addEventListener('appinstalled', () => {
+    btn.style.display = 'none';
+    deferredPrompt = null;
+  });
+
+  btn.addEventListener('click', async () => {
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if(outcome === 'accepted') btn.style.display = 'none';
+      deferredPrompt = null;
+      return;
+    }
+    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const msg = isIOS
+      ? '<div style="display:flex;flex-direction:column;gap:12px">' +
+        '<div style="display:flex;align-items:center;gap:12px"><img src="/apple-touch-icon.png" style="width:60px;height:60px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)"><div><strong>MARCHÉ 241 sur iPhone</strong><div style="font-size:.85rem;color:#475569">Mode Application plein écran</div></div></div>' +
+        '<div class="notice"><strong>1.</strong> Touchez le bouton <strong>Partager</strong> (le carré avec la flèche vers le haut ⬆️) en bas de Safari.<br><br><strong>2.</strong> Faites défiler et appuyez sur <strong>« Sur l’écran d’accueil »</strong> ➕, puis <strong>Ajouter</strong>.</div>' +
+        '</div>'
+      : '<div style="display:flex;flex-direction:column;gap:12px">' +
+        '<div style="display:flex;align-items:center;gap:12px"><img src="/icon-192.png" style="width:60px;height:60px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.25)"><div><strong>MARCHÉ 241 sur Android / PC</strong><div style="font-size:.85rem;color:#475569">Mode Application plein écran</div></div></div>' +
+        '<div class="notice">Ouvrez le menu de Chrome (<strong>⋮</strong> en haut à droite) puis appuyez sur <strong>« Installer l’application »</strong> ou <strong>« Ajouter à l’écran d’accueil »</strong>.</div>' +
+        '</div>';
+
+    const ov = document.createElement('div');
+    ov.className = 'overlay';
+    ov.innerHTML = '<div class="sheet"><div class="sheet-head"><h2>📲 Installer MARCHÉ 241</h2><button type="button" class="icon-btn" id="close-inst">×</button></div><div class="sheet-body">' + msg + '</div></div>';
+    ov.addEventListener('click', (ev) => { if(ev.target === ov || ev.target.id === 'close-inst') ov.remove(); });
+    document.body.appendChild(ov);
+  });
+})();
+</script>
+<!-- PWA-INSTALL-JS-END -->
 </body>
 </html>
