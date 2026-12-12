@@ -1,0 +1,16 @@
+{
+  "name": "MARCHÉ 241 — Marketplace Sécurisée du Gabon",
+  "short_name": "MARCHÉ 241",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#062315",
+  "theme_color": "#062315",
+  "description": "Marketplace nationale du Gabon avec paiement Mobile Money sécurisé par séquestre.",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230A4A2B'/%3E%3Cstop offset='100%25' stop-color='%230F4C81'/%3E%3C/linearGradient%3E%3ClinearGradient id='m' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FFF2A6'/%3E%3Cstop offset='50%25' stop-color='%23D4AF37'/%3E%3Cstop offset='100%25' stop-color='%238A6212'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='42' fill='url(%23g)'/%3E%3Cpath d='M96 28L152 54V100C152 135 128 160 96 170C64 160 40 135 40 100V54L96 28Z' fill='none' stroke='url(%23m)' stroke-width='8'/%3E%3Ctext x='96' y='112' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='44' fill='url(%23m)'%3E241%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#062315">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MARCHÉ 241">
+<link rel="manifest" href="./manifest.json">
+<title>MARCHÉ 241 — Marketplace Sécurisée du Gabon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* Palette Vert Sombre, Bleu Océan & Accents Métallisés */
+  --bg:#EEF3F0;
+  --surface:#FFFFFF;
+  --surface-2:#E4ECE8;
+  --fg:#0B1F15;
+  --muted:#4B6357;
+  --line:#C9D7CF;
+
+  --green-dark:#062315;
+  --green-deep:#0A3D24;
+  --green:#0E6339;
+  --green-soft:#D9EFE3;
+
+  --blue-deep:#0B3866;
+  --blue:#125699;
+  --blue-soft:#DAE9F8;
+
+  /* Dégradés Métallisés Or & Chrome */
+  --metal-gold:linear-gradient(135deg,#FFF0A8 0%,#D9AF38 38%,#9E7214 70%,#F3D46B 100%);
+  --metal-chrome:linear-gradient(135deg,#F8FAFC 0%,#CBD5E1 45%,#64748B 75%,#E2E8F0 100%);
+  --metal-green:linear-gradient(135deg,#072918 0%,#0E5834 55%,#0B3B6B 100%);
+
+  --ok:#0F6B3A; --ok-bg:#D9F2E4;
+  --warn:#8A5200; --warn-bg:#FBEBCB;
+  --bad:#B3261E; --bad-bg:#F9DFDC;
+  --overlay:rgba(5,18,12,.68);
+  --shadow:0 2px 8px rgba(6,35,21,.08),0 10px 26px rgba(6,35,21,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.5;
+  min-height:100vh;
+  padding-top:env(safe-area-inset-top,0px);
+}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:1.55rem;font-weight:800}
+h2{font-size:1.2rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+.wrap{max-width:920px;margin-inline:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+
+/* En-tête Métallisé Vert Sombre -> Bleu */
+.top{
+  position:sticky;top:0;z-index:30;
+  background:var(--metal-green);
+  color:#fff;
+  box-shadow:0 4px 18px rgba(4,24,14,.28);
+}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand-logo{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.brand-text{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{
+  font-family:var(--font-display);font-weight:800;font-size:1.25rem;letter-spacing:.02em;
+  background:var(--metal-chrome);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-name span{
+  background:var(--metal-gold);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-sub{font-size:.7rem;color:rgba(255,255,255,.78);letter-spacing:.06em;text-transform:uppercase}
+.top-right{display:flex;align-items:center;gap:8px}
+.pill-status{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.74rem;font-weight:700;padding:5px 11px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);cursor:pointer;background:rgba(255,255,255,.1);color:#fff;
+}
+.pill-status.pro{
+  background:var(--metal-gold);color:#261B00;border-color:#FFF1AD;
+  box-shadow:0 2px 10px rgba(217,175,56,.45);
+}
+.flag-bar{display:grid;grid-template-columns:1fr 1fr 1fr;height:4px}
+.flag-bar i:nth-child(1){background:#0E8A4A}
+.flag-bar i:nth-child(2){background:#F5C518}
+.flag-bar i:nth-child(3){background:#1665C1}
+
+/* Contenu principal */
+main{padding-block:18px calc(108px + env(safe-area-inset-bottom,0px))}
+.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stack.tight{gap:10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.between{justify-content:space-between}
+
+/* Bannière Séquestre */
+.hero-escrow{
+  background:linear-gradient(135deg,#062315 0%,#0B462A 55%,#0C3F73 100%);
+  color:#fff;border-radius:16px;padding:18px;
+  border:1px solid rgba(217,175,56,.4);
+  box-shadow:0 8px 24px rgba(6,35,21,.22);
+  display:flex;flex-direction:column;gap:10px;
+}
+.hero-escrow h1{color:#fff;font-size:1.45rem}
+.hero-escrow p{color:rgba(255,255,255,.86);font-size:.92rem}
+.metal-badge{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;
+  background:var(--metal-gold);color:#231800;font-weight:800;font-size:.74rem;
+  letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;
+  box-shadow:0 2px 8px rgba(0,0,0,.25);
+}
+
+/* Panneaux & Formulaires */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
+.panel.blue-tint{background:var(--blue-soft);border-color:#B5D2F2}
+.notice{background:var(--blue-soft);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:.88rem;border-left:4px solid var(--blue)}
+.notice.ok{background:var(--ok-bg);border-left-color:var(--ok)}
+.notice.warn{background:var(--warn-bg);border-left-color:#C78000}
+.notice.bad{background:var(--bad-bg);border-left-color:var(--bad)}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.label{font-size:.8rem;font-weight:600;color:var(--muted)}
+.hint{font-size:.8rem;color:var(--muted)}
+.err{color:var(--bad);font-size:.86rem;font-weight:600}
+input[type=text],input[type=search],input[type=number],input[type=tel],input[type=password],select,textarea{
+  width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;
+}
+textarea{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:480px){.grid2{grid-template-columns:1fr}}
+
+/* Boutons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--green);
+  background:var(--green);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;text-align:center;
+  transition:transform .12s,filter .15s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.blue{background:var(--blue);border-color:var(--blue)}
+.btn.metal{
+  background:var(--metal-gold);border:1px solid #B88B1D;color:#241900;
+  box-shadow:0 3px 12px rgba(184,139,29,.32);
+}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+.btn.small{min-height:36px;padding:6px 12px;font-size:.85rem}
+.btn.block{width:100%}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.4rem;cursor:pointer;display:grid;place-items:center}
+
+/* Badges */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.73rem;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--surface-2);color:var(--fg);white-space:nowrap}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}
+.badge.warn{background:var(--warn-bg);color:var(--warn)}
+.badge.bad{background:var(--bad-bg);color:var(--bad)}
+.badge.blue{background:var(--blue-soft);color:var(--blue-deep)}
+.badge.gold{background:var(--metal-gold);color:#261A00}
+
+/* Catégories & Cartes Produits */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px;font-size:.86rem;font-weight:600;cursor:pointer;min-height:36px}
+.chip[aria-pressed="true"]{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+@media(max-width:460px){.cards{grid-template-columns:1fr 1fr;gap:10px}}
+.card{
+  display:flex;flex-direction:column;text-align:left;padding:0;
+  border:1px solid var(--line);background:var(--surface);border-radius:14px;
+  overflow:hidden;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s;
+}
+.card:hover{transform:translateY(-2px)}
+.media{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#0B3D24,#125699);overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.big{border-radius:12px;aspect-ratio:16/10}
+.media .tags{position:absolute;top:8px;left:8px;display:flex;gap:5px;flex-wrap:wrap}
+.card .body{display:flex;flex-direction:column;gap:4px;padding:10px}
+.card .t{font-weight:700;font-size:.92rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .p{font-family:var(--font-display);font-weight:800;font-size:1.08rem;color:var(--green-deep)}
+.card .s{font-size:.78rem;color:var(--muted)}
+
+/* Listes & Offres */
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.item-static{display:flex;flex-direction:column;gap:8px;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.plan{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.plan.hi{border:2px solid #D4AF37;background:linear-gradient(180deg,#FFFDF4 0%,#FFFFFF 45%)}
+.plan .price{font-family:var(--font-display);font-size:1.45rem;font-weight:800;color:var(--green-deep)}
+.plan ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+
+/* Suivi de commande (Timeline Séquestre) */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.step{padding:8px 6px;border-radius:8px;background:var(--surface-2);text-align:center;font-size:.72rem;font-weight:600;color:var(--muted);border:1px solid var(--line)}
+.step.done{background:var(--ok-bg);color:var(--ok);border-color:#93D5B0}
+.step.curr{background:var(--blue-soft);color:var(--blue-deep);border-color:var(--blue)}
+
+/* Navigation Basse (5 onglets) */
+.tabs{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.tabs-in{max-width:920px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:58px;padding:6px 2px;text-decoration:none;color:var(--muted);font-size:.73rem;font-weight:600;position:relative;
+}
+.tabs a[aria-current="page"]{color:var(--green-deep)}
+.tabs a[aria-current="page"]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--green-deep)}
+.tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Icônes de partage discrètes en bas à gauche (WhatsApp, Instagram, TikTok) */
+.social-dock{
+  position:fixed;
+  left:12px;
+  bottom:calc(68px + env(safe-area-inset-bottom,0px));
+  z-index:24;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:5px 7px;
+  border-radius:999px;
+  background:rgba(6,35,21,.76);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 4px 14px rgba(0,0,0,.22);
+  opacity:.82;
+  transition:opacity .2s;
+}
+.social-dock:hover{opacity:1}
+.social-dock a{
+  width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;
+  color:#fff;text-decoration:none;
+  background:rgba(255,255,255,.1);
+  transition:transform .15s,background .15s;
+}
+.social-dock a:hover{transform:scale(1.1);background:rgba(217,175,56,.35)}
+.social-dock svg{width:15px;height:15px;fill:currentColor}
+
+/* Modale / Feuille */
+.overlay{position:fixed;inset:0;z-index:50;background:var(--overlay);display:flex;align-items:flex-end;justify-content:center}
+.sheet{width:100%;max-width:620px;max-height:92vh;display:flex;flex-direction:column;background:var(--surface);border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.35)}
+@media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:18px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg)}
+.sheet-body{overflow:auto;padding:16px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+
+/* Paiement */
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;border:0;padding:0;margin:0}
+.op{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.op input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.op:has(input:checked){border-color:var(--green);background:var(--green-soft)}
+.phone-in{display:flex}
+.phone-in .pre{display:flex;align-items:center;padding:0 12px;border:1px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:var(--surface-2);font-weight:700}
+.phone-in input{border-radius:0 10px 10px 0}
+.contact{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:12px;background:var(--surface-2)}
+.spin{width:42px;height:42px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--green);animation:spin .9s linear infinite;margin-inline:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+.done-mark{width:54px;height:54px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin-inline:auto;font-size:1.7rem;font-weight:800}
+.center{text-align:center}
+dl.kv{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;text-align:right;font-weight:600}
+
+#toast{
+  position:fixed;left:50%;transform:translate(-50%,20px);
+  bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:70;
+  max-width:min(92vw,420px);background:var(--green-dark);color:#fff;
+  padding:10px 16px;border-radius:10px;font-size:.88rem;font-weight:600;
+  border:1px solid rgba(217,175,56,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+/* BG-CUSTOM-START */
+.bg-image{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:url('./bg.jpg') center center / cover no-repeat;
+  pointer-events:none;
+}
+body{background:transparent !important;}
+/* BG-CUSTOM-END */
+</style>
+</head>
+<body>
+<div class="bg-image" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand-link" href="#accueil" aria-label="MARCHÉ 241">
+      <!-- Logo Bouclier Métallisé MARCHÉ 241 -->
+      <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="mGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF2A8"/>
+            <stop offset="45%" stop-color="#D4AF37"/>
+            <stop offset="80%" stop-color="#9A6E12"/>
+            <stop offset="100%" stop-color="#F6DA73"/>
+          </linearGradient>
+          <linearGradient id="mShield" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#072D1A"/>
+            <stop offset="100%" stop-color="#0E4B85"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4L56 14V32C56 47 45 56 32 60C19 56 8 47 8 32V14L32 4Z" fill="url(#mShield)" stroke="url(#mGold)" stroke-width="3.2"/>
+        <text x="32" y="38" text-anchor="middle" font-family="Bricolage Grotesque,Arial,sans-serif" font-weight="800" font-size="18" fill="url(#mGold)">241</text>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">MARCHÉ <span>241</span></span>
+        <span class="brand-sub">Gabon · Paiement Séquestre</span>
+      </div>
+    </a>
+    <div class="top-right" id="top-auth"></div>
+  </div>
+  <div class="flag-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+</header>
+
+<main id="view" class="wrap"></main>
+
+<!-- Partage discret en bas à gauche : WhatsApp, Instagram, TikTok -->
+<div class="social-dock" aria-label="Partager MARCHÉ 241">
+  <a id="share-wa" href="#" target="_blank" rel="noopener" title="Partager sur WhatsApp" aria-label="Partager sur WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37h.57c.18 0 .43-.07.67.51.24.58.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.72.81 2.02.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/></svg>
+  </a>
+  <a id="share-ig" href="https://www.instagram.com/" target="_blank" rel="noopener" title="Partager sur Instagram" aria-label="Partager sur Instagram">
+    <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+  </a>
+  <a id="share-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener" title="Partager sur TikTok" aria-label="Partager sur TikTok">
+    <svg viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+  </a>
+</div>
+
+<nav class="tabs" aria-label="Navigation principale"><div class="tabs-in" id="tabs"></div></nav>
+<div id="sheet-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{});}
+
+/* ---------- Données de référence ---------- */
+const PROVINCES={
+  'Estuaire':['Libreville','Owendo','Akanda'],
+  'Haut-Ogooué':['Franceville','Moanda'],
+  'Moyen-Ogooué':['Lambaréné'],
+  'Ngounié':['Mouila'],
+  'Nyanga':['Tchibanga'],
+  'Ogooué-Ivindo':['Makokou'],
+  'Ogooué-Lolo':['Koulamoutou'],
+  'Ogooué-Maritime':['Port-Gentil'],
+  'Woleu-Ntem':['Oyem']
+};
+const CATS=[
+  {id:'tel',name:'Téléphones'},
+  {id:'info',name:'Informatique'},
+  {id:'maison',name:'Maison & Draps'},
+  {id:'elec',name:'Électroménager'},
+  {id:'mode',name:'Mode'},
+  {id:'food',name:'Alimentation'},
+  {id:'auto',name:'Véhicules'},
+  {id:'serv',name:'Services'},
+  {id:'autre',name:'Autres'}
+];
+const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
+const STATUS={dispo:'Disponible',commande:'Sur commande',epuise:'Épuisé'};
+const STATUS_CLS={dispo:'ok',commande:'warn',epuise:'bad'};
+const CATALOG={
+  sub_buyer:{label:'Abonnement Acheteur Séquestre (1 mois)',amount:2500},
+  pro:{label:'Boutique professionnelle (1 mois)',amount:5000},
+  premium:{label:'Boutique Premium Partenaire (1 mois)',amount:10000},
+  boost:{label:'Mise en avant d’un produit',amount:500},
+  sponsor:{label:'Annonce sponsorisée',amount:1000}
+};
+const OPERATORS=[{id:'airtel',name:'Airtel Money'},{id:'moov',name:'Moov Money'}];
+const DAY=86400000;
+const KEY='m241_escrow_v2';
+
+/* ---------- Utilitaires ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+function h(tag,props,...kids){
+  const e=document.createElement(tag);
+  if(props){
+    for(const [k,v] of Object.entries(props)){
+      if(v===false||v==null) continue;
+      if(k==='class') e.className=v;
+      else if(k==='on'){for(const [ev,fn] of Object.entries(v)) e.addEventListener(ev,fn);}
+      else if(v===true) e.setAttribute(k,'');
+      else e.setAttribute(k,v);
+    }
+  }
+  for(const kid of kids.flat()){
+    if(kid==null||kid===false) continue;
+    e.append(kid.nodeType?kid:document.createTextNode(String(kid)));
+  }
+  return e;
+}
+const uid=()=>Math.random().toString(36).slice(2,9);
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const fcfa=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' FCFA';
+const dateFr=ts=>new Date(ts).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});
+function ago(ts){
+  const m=Math.round((Date.now()-ts)/60000);
+  if(m<60) return 'il y a '+Math.max(m,1)+' min';
+  const hh=Math.round(m/60); if(hh<24) return 'il y a '+hh+' h';
+  return 'il y a '+Math.round(hh/24)+' j';
+}
+function normalizePhone(s){let d=String(s||'').replace(/\D/g,'');if(d.startsWith('241')&&d.length>9)d=d.slice(3);return d;}
+const phoneOk=s=>/^\d{8,9}$/.test(normalizePhone(s));
+function fmtPhone(s){const d=normalizePhone(s);return d.length===9?d.replace(/^(\d{3})(\d{2})(\d{2})(\d{2})$/,'$1 $2 $3 $4'):d.replace(/(\d{2})(?=\d)/g,'$1 ');}
+const maskPhone=s=>{const d=normalizePhone(s);return d.slice(0,2)+' •• •• '+d.slice(-2);};
+let toastTimer;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
+function field(label,control,hint){return h('label',{class:'field'},h('span',{class:'label'},label),control,hint?h('span',{class:'hint'},hint):null);}
+function fieldErr(){return h('p',{class:'err',role:'alert',hidden:true});}
+function showErr(el,msg){el.textContent=msg;el.hidden=!msg;}
+
+/* Liens partage discret */
+const shareMsg=encodeURIComponent('Découvrez MARCHÉ 241 — La marketplace sécurisée du Gabon avec paiement protégé par séquestre : '+location.href);
+$('#share-wa').href='https://wa.me/?text='+shareMsg;
+$('#share-ig').addEventListener('click',()=>toast('Lien MARCHÉ 241 prêt à partager sur Instagram'));
+$('#share-tt').addEventListener('click',()=>toast('Lien MARCHÉ 241 prêt à partager sur TikTok'));
+
+/* ---------- Base de données avec vraies photos & partenaires ---------- */
+function seed(){
+  const n=Date.now();
+  return {
+    v:2,
+    users:[
+      {username:'client241',password:'12345678',name:'Client Démo Gabon',phone:'06241000',subscribed:true,subUntil:n+30*DAY}
+    ],
+    currentUser:null,
+    shops:[
+      {id:'s1',name:'Akébé Digital (Partenaire)',province:'Estuaire',city:'Libreville',plan:'premium',planUntil:n+30*DAY,verified:true,partner:true,phone:'06000001',desc:'Société partenaire officielle : ordinateurs HP, écrans et accessoires garantis.'},
+      {id:'s2',name:'Océan Mobile (Partenaire)',province:'Ogooué-Maritime',city:'Port-Gentil',plan:'premium',planUntil:n+30*DAY,verified:true,partner:true,phone:'06000002',desc:'Société partenaire officielle : smartphones neufs scellés et SAV agréé.'},
+      {id:'s3',name:'Maison Ogooué Literie (Partenaire)',province:'Estuaire',city:'Libreville',plan:'pro',planUntil:n+25*DAY,verified:true,partner:true,phone:'06000003',desc:'Draps 100% coton, parures de lit, canapés et décoration livrés partout au Gabon.'},
+      {id:'s4',name:'Savane Wax',province:'Haut-Ogooué',city:'Franceville',plan:'pro',planUntil:n+15*DAY,verified:false,partner:false,phone:'06000004',desc:'Pagnes, robes et tenues sur mesure.'}
+    ],
+    listings:[
+      {id:'l0',title:'Parure de draps 100% coton luxe (2 places + 4 taies)',price:24000,cat:'maison',province:'Estuaire',city:'Libreville',quartier:'Batterie IV',status:'dispo',desc:'Drap-housse, drap plat et 4 taies d’oreiller. Coton doux haute densité, livraison rapide.',shopId:'s3',sponsored:true,featured:false,ts:n-1*3600000,photo:'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=700&q=80'},
+      {id:'l1',title:'Ordinateur portable HP 15 — 8 Go RAM / SSD 256 Go',price:95000,cat:'info',province:'Estuaire',city:'Libreville',quartier:'Akébé',status:'dispo',desc:'Écran 15,6 pouces Full HD, batterie neuve, chargeur officiel fourni. Garantie partenaire.',shopId:'s1',sponsored:true,featured:false,ts:n-2*3600000,photo:'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=700&q=80'},
+      {id:'l2',title:'Smartphone Android 128 Go — Neuf sous blister',price:120000,cat:'tel',province:'Ogooué-Maritime',city:'Port-Gentil',quartier:'Balise',status:'dispo',desc:'Double SIM, garantie 24 mois société partenaire. Coque et verre trempé offerts.',shopId:'s2',sponsored:false,featured:true,ts:n-4*3600000,photo:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=700&q=80'},
+      {id:'l3',title:'Réfrigérateur 2 portes 280L — Classe A+',price:210000,cat:'elec',province:'Estuaire',city:'Libreville',quartier:'Nzeng-Ayong',status:'commande',desc:'Froid ventilé, faible consommation. Livraison sous 48h à Libreville.',shopId:'s3',sponsored:false,featured:false,ts:n-1*DAY,photo:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&w=700&q=80'},
+      {id:'l4',title:'Canapé 3 places confort en tissu gris',price:145000,cat:'maison',province:'Moyen-Ogooué',city:'Lambaréné',quartier:'Centre',status:'dispo',desc:'Structure bois massif gabonais, housses lavables.',shopId:'s3',sponsored:false,featured:false,ts:n-2*DAY,photo:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80'},
+      {id:'l5',title:'Robe élégante en pagne Wax — Taille M',price:18000,cat:'mode',province:'Haut-Ogooué',city:'Franceville',quartier:'Potos',status:'dispo',desc:'100 % coton, finitions main. Retouches possibles.',shopId:'s4',sponsored:false,featured:false,ts:n-3*DAY,photo:'https://images.unsplash.com/photo-1590735213920-981956202221?auto=format&fit=crop&w=700&q=80'},
+      {id:'l6',title:'Sac de riz parfumé 25 kg — Qualité supérieure',price:18500,cat:'food',province:'Estuaire',city:'Libreville',quartier:'Mont-Bouët',status:'dispo',desc:'Vente à l’unité ou en gros, retrait ou livraison.',sellerName:'Awa K.',phone:'06000012',sponsored:false,featured:false,ts:n-6*3600000,photo:'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80'},
+      {id:'l8',title:'Toyota Corolla 2014 — Boîte automatique',price:3800000,cat:'auto',province:'Estuaire',city:'Libreville',quartier:'Louis',status:'dispo',desc:'112 000 km, climatisation glaciale, papiers à jour.',sellerName:'Patrick O.',phone:'06000013',sponsored:false,featured:false,ts:n-3*DAY,photo:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80'},
+      {id:'l9',title:'Écran PC 24 pouces Full HD IPS',price:48000,cat:'info',province:'Woleu-Ntem',city:'Oyem',quartier:'Centre',status:'dispo',desc:'HDMI + VGA, idéal bureautique et études.',shopId:'s1',sponsored:false,featured:false,ts:n-8*3600000,photo:'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=700&q=80'}
+    ],
+    demands:[
+      {id:'d1',text:'Ordinateur HP pour étudiant',budget:100000,province:'Ogooué-Maritime',city:'Port-Gentil',name:'Clarisse N.',phone:'06000021',ts:n-3*3600000,offers:2},
+      {id:'d2',text:'2 parures de draps 2 places coton',budget:45000,province:'Estuaire',city:'Libreville',name:'Hervé L.',phone:'06000022',ts:n-1*DAY,offers:1},
+      {id:'d3',text:'Réfrigérateur 2 portes bon état',budget:160000,province:'Haut-Ogooué',city:'Franceville',name:'Mireille P.',phone:'06000023',ts:n-2*DAY,offers:0}
+    ],
+    orders:[],
+    payments:[],
+    reports:[]
+  };
+}
+let db=load();
+function load(){try{const raw=localStorage.getItem(KEY);if(raw){const d=JSON.parse(raw);if(d&&d.v===2)return d;}}catch(e){}return seed();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));}catch(e){toast('Stockage navigateur plein.');}}
+const curUser=()=>db.users.find(u=>u.username===db.currentUser)||null;
+const isSub=()=>{const u=curUser();return !!(u&&u.subscribed&&u.subUntil>Date.now());};
+const shopById=id=>db.shops.find(s=>s.id===id);
+const sellerName=l=>l.shopId?(shopById(l.shopId)||{}).name||'Boutique':(l.sellerName||'Particulier');
+const sellerPhone=l=>l.shopId?(shopById(l.shopId)||{}).phone:l.phone;
+
+/* ---------- Feuille Modale ---------- */
+let sheet=null;
+function openSheet(title,content){
+  closeSheet(true);
+  const closeBtn=h('button',{type:'button',class:'icon-btn','aria-label':'Fermer',on:{click:()=>closeSheet()}},'×');
+  const panel=h('div',{class:'sheet',role:'dialog','aria-modal':'true'},
+    h('div',{class:'sheet-head'},h('h2',null,title),closeBtn),
+    h('div',{class:'sheet-body'},content));
+  const ov=h('div',{class:'overlay',on:{mousedown:e=>{if(e.target===ov)closeSheet();}}},panel);
+  $('#sheet-root').append(ov);
+  document.body.classList.add('lock');
+  sheet={ov};
+}
+function closeSheet(){if(!sheet)return;sheet.ov.remove();document.body.classList.remove('lock');sheet=null;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet)closeSheet();});
+
+/* ---------- Géographie & Photo ---------- */
+function geoSelects(o){
+  o=o||{};
+  const ps=h('select',{'aria-label':'Province'});
+  const cs=h('select',{'aria-label':'Ville'});
+  function fill(sel){
+    cs.replaceChildren();
+    if(o.all) cs.append(h('option',{value:''},'Toutes les villes'));
+    (PROVINCES[ps.value]||[]).forEach(c=>cs.append(h('option',{value:c},c)));
+    cs.value=sel||(o.all?'':((PROVINCES[ps.value]||[])[0]||''));
+    cs.disabled=!!o.all&&!ps.value;
+  }
+  if(o.all) ps.append(h('option',{value:''},'Tout le Gabon (9 provinces)'));
+  Object.keys(PROVINCES).forEach(p=>ps.append(h('option',{value:p},p)));
+  ps.value=o.prov!==undefined?o.prov:'Estuaire';
+  fill(o.city);
+  ps.addEventListener('change',()=>{fill('');if(o.onChange)o.onChange();});
+  cs.addEventListener('change',()=>{if(o.onChange)o.onChange();});
+  return {ps,cs};
+}
+function readPhoto(file){
+  return new Promise((res,rej)=>{
+    if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type)) return rej(new Error('Format accepté : JPEG, PNG ou WebP.'));
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const k=Math.min(1,640/Math.max(img.width,img.height));
+        const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        res(c.toDataURL('image/jpeg',0.75));
+      };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- Authentification (Identifiant + Mot de passe) ---------- */
+function ensureAuth(cb){if(curUser()){cb();return;}openAuthModal('login',cb);}
+function openAuthModal(mode,cb){
+  const body=h('div',{class:'stack'});
+  openSheet(mode==='login'?'Connexion MARCHÉ 241':'Créer un compte',body);
+  function draw(m){
+    const err=fieldErr();
+    const userIn=h('input',{type:'text',placeholder:'Ex. : rayan241 (ou client241)',autocomplete:'username'});
+    const passIn=h('input',{type:'password',placeholder:'8 caractères minimum',autocomplete:m==='login'?'current-password':'new-password'});
+    const nameIn=h('input',{type:'text',placeholder:'Votre nom complet'});
+    const phoneIn=h('input',{type:'tel',placeholder:'06 00 00 00',inputmode:'numeric'});
+    const form=h('form',{class:'stack',novalidate:true,on:{submit:e=>{
+      e.preventDefault();
+      const u=userIn.value.trim().toLowerCase();
+      const p=passIn.value;
+      if(m==='login'){
+        const found=db.users.find(x=>x.username===u&&x.password===p);
+        if(!found) return showErr(err,'Identifiant ou mot de passe incorrect. (Compte démo : client241 / 12345678)');
+        db.currentUser=found.username; save(); closeSheet(); render(); toast('Bienvenue '+found.name);
+        if(cb) cb();
+      }else{
+        if(u.length<3) return showErr(err,'Identifiant : 3 caractères minimum.');
+        if(p.length<8) return showErr(err,'Mot de passe : 8 caractères minimum.');
+        if(nameIn.value.trim().length<2) return showErr(err,'Indiquez votre nom.');
+        if(!phoneOk(phoneIn.value)) return showErr(err,'Numéro WhatsApp gabonais invalide (8 ou 9 chiffres).');
+        if(db.users.some(x=>x.username===u)) return showErr(err,'Cet identifiant existe déjà.');
+        db.users.push({username:u,password:p,name:nameIn.value.trim(),phone:normalizePhone(phoneIn.value),subscribed:false,subUntil:0});
+        db.currentUser=u; save(); closeSheet(); render(); toast('Compte créé avec succès');
+        if(cb) cb();
+      }
+    }}},
+      m==='login'?h('p',{class:'notice'},'Compte démo prêt à tester (Abonné Protégé) : identifiant ',h('strong',null,'client241'),' · mot de passe ',h('strong',null,'12345678')):null,
+      field('Identifiant',userIn),
+      field('Mot de passe',passIn),
+      m==='register'?field('Nom complet',nameIn):null,
+      m==='register'?field('Numéro WhatsApp (+241)',h('div',{class:'phone-in'},h('span',{class:'pre'},'+241'),phoneIn)):null,
+      err,
+      h('button',{type:'submit',class:'btn block'},m==='login'?'Se connecter':'Créer mon compte'),
+      h('button',{type:'button',class:'btn ghost block',on:{click:()=>draw(m==='login'?'register':'login')}},
+        m==='login'?'Pas encore de compte ? Créer un compte':'Déjà un compte ? Se connecter'));
+    body.replaceChildren(form);
+  }
+  draw(mode||'login');
+}
+
+/* ---------- Paiement Mobile Money & Séquestre ---------- */
+function startPayment(opts){
+  // opts: {label, amount, isEscrow, onPaid}
+  const s={op:'airtel',phone:curUser()?fmtPhone(curUser().phone):''};
+  const body=h('div',{class:'stack'});
+  openSheet(opts.isEscrow?'Paiement Séquestre Sécurisé':'Paiement Mobile Money',body);
+
+  function drawForm(){
+    const err=fieldErr();
+    const phone=h('input',{type:'tel',value:s.phone,placeholder:'06 00 00 00',inputmode:'numeric'});
+    const opsBox=h('fieldset',{class:'ops'},h('legend',{class:'label',style:'margin-bottom:6px'},'Opérateur Mobile Money'));
+    OPERATORS.forEach(o=>{
+      opsBox.append(h('label',{class:'op'},
+        h('input',{type:'radio',name:'op',value:o.id,checked:s.op===o.id,on:{change:()=>{s.op=o.id;}}}),
+        h('strong',null,o.name),h('span',{class:'hint'},'Gabon (+241)')));
+    });
+    const form=h('form',{class:'stack',novalidate:true,on:{submit:e=>{
+      e.preventDefault();
+      if(!phoneOk(phone.value)) return showErr(err,'Saisissez un numéro gabonais valide (8 ou 9 chiffres).');
+      s.phone=normalizePhone(phone.value);
+      drawWait();
+    }}},
+      opts.isEscrow
+        ?h('p',{class:'notice ok'},h('strong',null,'🔒 Protection Séquestre Active : '),'Votre argent est bloqué par MARCHÉ 241 et ne sera versé au vendeur qu’une fois que vous aurez confirmé la réception du colis.')
+        :h('p',{class:'notice'},'Validation sécurisée sur votre téléphone par Airtel Money ou Moov Money.'),
+      h('div',{class:'panel',style:'background:var(--surface-2)'},
+        h('div',{class:'row between'},h('span',{class:'muted'},opts.label),h('strong',{class:'num',style:'font-size:1.2rem;color:var(--green-deep)'},fcfa(opts.amount)))),
+      opsBox,
+      field('Numéro Mobile Money',h('div',{class:'phone-in'},h('span',{class:'pre'},'+241'),phone)),
+      err,
+      h('button',{type:'submit',class:'btn metal block'},opts.isEscrow?'Bloquer '+fcfa(opts.amount)+' en séquestre':'Payer '+fcfa(opts.amount)));
+    body.replaceChildren(form);
+  }
+  function opName(){return (OPERATORS.find(o=>o.id===s.op)||{}).name||'Airtel Money';}
+  function drawWait(){
+    body.replaceChildren(
+      h('div',{class:'spin'}),
+      h('div',{class:'center stack tight'},
+        h('h3',null,'Confirmez sur votre téléphone'),
+        h('p',{class:'muted'},'Demande de '+fcfa(opts.amount)+' envoyée au +241 '+maskPhone(s.phone)+' ('+opName()+').')),
+      h('div',{class:'panel'},
+        h('span',{class:'label'},'Simulation réponse opérateur :'),
+        h('div',{class:'row'},
+          h('button',{type:'button',class:'btn',on:{click:()=>finish(true)}},'Valider le paiement'),
+          h('button',{type:'button',class:'btn ghost',on:{click:()=>finish(false)}},'Simuler un refus'))));
+  }
+  function finish(ok){
+    const ref='M241-'+uid().toUpperCase().slice(0,7);
+    db.payments.unshift({ref,label:opts.label,amount:opts.amount,op:opName(),masked:maskPhone(s.phone),ts:Date.now(),status:ok?'ok':'refused',escrow:!!opts.isEscrow});
+    if(ok&&opts.onPaid) opts.onPaid(ref,opName());
+    save(); render();
+    if(ok){
+      body.replaceChildren(
+        h('div',{class:'done-mark'},'✓'),
+        h('div',{class:'center stack tight'},
+          h('h3',null,opts.isEscrow?'Fonds bloqués en séquestre !':'Paiement confirmé'),
+          h('p',{class:'muted'},opts.isEscrow?'La société partenaire prépare votre colis. Vous libérerez l’argent à la réception.':'Votre service est immédiatement activé.')),
+        h('dl',{class:'kv'},
+          h('dt',null,'Référence'),h('dd',{class:'num'},ref),
+          h('dt',null,'Montant'),h('dd',{class:'num'},fcfa(opts.amount)),
+          h('dt',null,'Opérateur'),h('dd',null,opName())),
+        h('button',{type:'button',class:'btn block',on:{click:()=>{closeSheet();if(opts.isEscrow)go('compte');}}},opts.isEscrow?'Voir le suivi de ma commande':'Terminer'));
+    }else{
+      body.replaceChildren(
+        h('p',{class:'notice bad'},'Paiement refusé par l’opérateur. Aucun montant n’a été débité.'),
+        h('button',{type:'button',class:'btn block',on:{click:drawForm}},'Réessayer'));
+    }
+  }
+  drawForm();
+}
+
+/* ---------- Commande : Abonné (Séquestre) vs Non-Abonné ---------- */
+function openOrderChoice(l){
+  const u=curUser();
+  const sub=isSub();
+  const body=h('div',{class:'stack'});
+  body.append(
+    h('div',{class:'row between'},h('strong',null,l.title),h('strong',{class:'num',style:'color:var(--green-deep)'},fcfa(l.price))),
+    h('p',{class:'muted'},'Vendeur : '+sellerName(l)+' · '+l.city));
+
+  if(sub){
+    const addr=h('input',{type:'text',placeholder:'Ex. : Libreville, Akébé, près de la pharmacie'});
+    const err=fieldErr();
+    body.append(
+      h('div',{class:'notice ok'},
+        h('strong',null,'🛡️ Votre Abonnement Séquestre est ACTIF.'),h('br'),
+        'Payez par Airtel Money ou Moov Money : ',h('strong',null,'MARCHÉ 241 bloque votre argent'),
+        ' jusqu’à ce que vous receviez votre colis et validiez la livraison.'),
+      field('Adresse de livraison précise',addr),
+      err,
+      h('button',{type:'button',class:'btn metal block',on:{click:()=>{
+        if(addr.value.trim().length<5) return showErr(err,'Indiquez une adresse ou un point de repère pour la livraison.');
+        startPayment({
+          label:'Commande Séquestre : '+l.title,
+          amount:l.price,
+          isEscrow:true,
+          onPaid:(ref,op)=>{
+            db.orders.unshift({
+              id:'CMD-'+uid().toUpperCase().slice(0,6),
+              ref,op,
+              listingId:l.id,title:l.title,price:l.price,
+              seller:sellerName(l),sellerPhone:sellerPhone(l),
+              buyer:u.username,address:addr.value.trim(),
+              step:1, // 1: Fonds bloqués, 2: En livraison, 3: Reçu & Fonds libérés, -1: Litige
+              ts:Date.now()
+            });
+          }
+        });
+      }}},'🔒 Commander avec Séquestre ('+fcfa(l.price)+')'));
+  }else{
+    body.append(
+      h('div',{class:'notice warn'},
+        h('strong',null,'⚠️ Compte Non-Abonné — Aucune protection Séquestre'),h('br'),
+        'Sans abonnement mensuel (2 500 FCFA/mois), vous vous arrangez directement avec le vendeur. En cas de non-livraison ou de vol, MARCHÉ 241 ne bloque pas l’argent et n’assure aucun suivi.'),
+      h('button',{type:'button',class:'btn metal block',on:{click:()=>{
+        ensureAuth(()=>{
+          startPayment({
+            label:CATALOG.sub_buyer.label,
+            amount:CATALOG.sub_buyer.amount,
+            isEscrow:false,
+            onPaid:()=>{
+              const usr=curUser();usr.subscribed=true;usr.subUntil=Date.now()+30*DAY;
+              toast('Abonnement Séquestre activé !');
+              setTimeout(()=>openOrderChoice(l),300);
+            }
+          });
+        });
+      }}},'🛡️ Activer l’Abonnement Séquestre (2 500 FCFA/mois)'),
+      h('div',{class:'panel'},
+        h('strong',null,'Ou continuer sans protection (à vos risques) :'),
+        contactBox(sellerPhone(l),'Contacter directement le vendeur')));
+  }
+  openSheet('Commander ce produit',body);
+}
+
+/* ---------- Cartes & Fiches ---------- */
+function contactBox(phone,title){
+  const d=normalizePhone(phone);
+  return h('div',{class:'contact'},
+    h('div',null,h('div',{class:'label'},title||'Contact'),h('strong',{class:'num'},'+241 '+fmtPhone(phone))),
+    h('div',{class:'row'},
+      h('a',{class:'btn small',href:'https://wa.me/241'+d,target:'_blank',rel:'noopener'},'WhatsApp'),
+      h('a',{class:'btn blue small',href:'tel:+241'+d},'Appeler')));
+}
+function listingCard(l){
+  const shop=l.shopId?shopById(l.shopId):null;
+  const img=h('img',{src:l.photo||'',alt:l.title,loading:'lazy'});
+  img.onerror=()=>{img.style.display='none';};
+  const tags=h('div',{class:'tags'});
+  if(shop&&shop.partner) tags.append(h('span',{class:'badge gold'},'★ Partenaire'));
+  else if(l.sponsored) tags.append(h('span',{class:'badge gold'},'Sponsorisé'));
+  return h('button',{type:'button',class:'card',on:{click:()=>openListing(l)}},
+    h('div',{class:'media'},l.photo?img:null,tags),
+    h('span',{class:'body'},
+      h('span',{class:'t'},l.title),
+      h('span',{class:'p num'},fcfa(l.price)),
+      h('span',{class:'row'},h('span',{class:'badge '+STATUS_CLS[l.status]},STATUS[l.status])),
+      h('span',{class:'s'},l.city+(l.quartier?', '+l.quartier:'')),
+      h('span',{class:'s'},sellerName(l))));
+}
+function openListing(l){
+  const shop=l.shopId?shopById(l.shopId):null;
+  const body=h('div',{class:'stack'});
+  if(l.photo) body.append(h('div',{class:'media big'},h('img',{src:l.photo,alt:l.title})));
+  body.append(
+    h('div',{class:'row between'},
+      h('div',{class:'num',style:'font-family:var(--font-display);font-weight:800;font-size:1.55rem;color:var(--green-deep)'},fcfa(l.price)),
+      h('span',{class:'badge '+STATUS_CLS[l.status]},STATUS[l.status])),
+    h('p',{class:'muted'},catById[l.cat].name+' · '+l.province+', '+l.city+(l.quartier?', '+l.quartier:'')),
+    h('div',{class:'row'},
+      h('strong',null,sellerName(l)),
+      shop&&shop.partner?h('span',{class:'badge gold'},'★ Société Partenaire'):null,
+      shop&&shop.verified?h('span',{class:'badge ok'},'Vérifié'):null),
+    h('p',null,l.desc||''),
+    h('button',{type:'button',class:'btn metal block',disabled:l.status==='epuise',on:{click:()=>openOrderChoice(l)}},
+      l.status==='epuise'?'Produit épuisé':'🔒 Commander (Suivi & Séquestre)'),
+    contactBox(sellerPhone(l),'Contact direct vendeur (hors séquestre)'),
+    h('button',{type:'button',class:'btn ghost small',on:{click:()=>{
+      db.reports.unshift({id:uid(),listingId:l.id,reason:'Signalement utilisateur',ts:Date.now(),done:false});
+      save(); closeSheet(); toast('Annonce signalée à la modération');
+    }}},'Signaler cette annonce'));
+  openSheet(l.title,body);
+}
+
+/* ---------- Vue : Accueil ---------- */
+const ui={f:{q:'',prov:'',city:'',cat:'',sort:'rec'}};
+function viewHome(){
+  const f=ui.f;
+  const root=h('div',{class:'stack'});
+  root.append(h('div',{class:'hero-escrow'},
+    h('span',{class:'metal-badge'},'🛡️ Paiement Mobile Money Sécurisé'),
+    h('h1',null,'Commandez au Gabon sans risque d’arnaque.'),
+    h('p',null,'Abonnez-vous pour bénéficier du séquestre : votre paiement Airtel Money / Moov Money reste bloqué jusqu’à ce que vous receviez votre colis.'),
+    h('div',{class:'row'},
+      h('button',{type:'button',class:'btn metal small',on:{click:()=>go('compte')}},isSub()?'Mon espace Séquestre actif':'Activer la Protection (2 500 FCFA/mois)'),
+      h('button',{type:'button',class:'btn ghost small',style:'color:#fff;border-color:rgba(255,255,255,.35)',on:{click:()=>go('je-cherche')}},'Publier un « Je cherche »'))));
+
+  const q=h('input',{type:'search',placeholder:'Rechercher : draps, téléphone, ordinateur HP, quartier...',value:f.q});
+  q.addEventListener('input',()=>{f.q=q.value;results();});
+  const geo=geoSelects({all:true,prov:f.prov,city:f.city,onChange:()=>{f.prov=geo.ps.value;f.city=geo.cs.value;results();}});
+  root.append(h('div',{class:'panel'},q,h('div',{class:'grid2'},geo.ps,geo.cs)));
+
+  const chips=h('div',{class:'chips'});
+  const btns=[];
+  const allBtn=h('button',{type:'button',class:'chip','aria-pressed':String(!f.cat)},'Toutes');
+  allBtn.addEventListener('click',()=>{f.cat='';sync();results();});
+  chips.append(allBtn);
+  CATS.forEach(c=>{
+    const b=h('button',{type:'button',class:'chip','aria-pressed':String(f.cat===c.id)},c.name);
+    b.addEventListener('click',()=>{f.cat=f.cat===c.id?'':c.id;sync();results();});
+    btns.push([c.id,b]);chips.append(b);
+  });
+  function sync(){allBtn.setAttribute('aria-pressed',String(!f.cat));btns.forEach(([id,b])=>b.setAttribute('aria-pressed',String(f.cat===id)));}
+  root.append(chips);
+
+  const count=h('p',{class:'muted'});
+  const sort=h('select',{style:'width:auto;min-height:36px'},
+    h('option',{value:'rec'},'Plus récentes'),h('option',{value:'asc'},'Prix croissant'),h('option',{value:'desc'},'Prix décroissant'));
+  sort.value=f.sort; sort.addEventListener('change',()=>{f.sort=sort.value;results();});
+  root.append(h('div',{class:'row between'},count,sort));
+
+  const grid=h('div',{class:'cards'});
+  root.append(grid);
+
+  function results(){
+    const list=db.listings.filter(l=>{
+      if(l.removed) return false;
+      if(f.prov&&l.province!==f.prov) return false;
+      if(f.city&&l.city!==f.city) return false;
+      if(f.cat&&l.cat!==f.cat) return false;
+      if(f.q){
+        const hay=norm([l.title,l.desc,l.city,l.quartier,catById[l.cat].name,sellerName(l)].join(' '));
+        if(!norm(f.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))) return false;
+      }
+      return true;
+    });
+    list.sort((a,b)=>(b.sponsored?1:0)-(a.sponsored?1:0)||(f.sort==='asc'?a.price-b.price:f.sort==='desc'?b.price-a.price:b.ts-a.ts));
+    count.textContent=list.length+' produits disponibles';
+    grid.replaceChildren();
+    if(!list.length){grid.append(h('p',{class:'muted'},'Aucun produit trouvé. Publiez votre besoin dans « Je cherche ».'));return;}
+    list.forEach(l=>grid.append(listingCard(l)));
+  }
+  results();
+  return root;
+}
+
+/* ---------- Vue : Je cherche ---------- */
+function viewSeek(){
+  const root=h('div',{class:'stack'});
+  root.append(h('h1',null,'Je cherche'),h('p',{class:'muted'},'Décrivez le produit souhaité et votre budget. Les partenaires et vendeurs vous répondent.'));
+  const what=h('input',{type:'text',placeholder:'Ex. : Ordinateur HP ou Parure de draps'});
+  const budget=h('input',{type:'number',placeholder:'100000'});
+  const geo=geoSelects({prov:'Estuaire'});
+  const err=fieldErr();
+  root.append(h('form',{class:'panel',novalidate:true,on:{submit:e=>{
+    e.preventDefault();
+    if(what.value.trim().length<3) return showErr(err,'Décrivez votre besoin (3 caractères min.).');
+    ensureAuth(()=>{
+      const u=curUser();
+      db.demands.unshift({id:uid(),text:what.value.trim(),budget:budget.value?Number(budget.value):null,province:geo.ps.value,city:geo.cs.value,name:u.name,phone:u.phone,ts:Date.now(),offers:0});
+      save(); render(); toast('Demande publiée !');
+    });
+  }}},
+    field('Que cherchez-vous ?',what),
+    field('Budget maximum (FCFA)',budget),
+    h('div',{class:'grid2'},field('Province',geo.ps),field('Ville',geo.cs)),
+    err,
+    h('button',{type:'submit',class:'btn block'},'Publier ma demande')));
+
+  root.append(h('h2',null,'Demandes récentes'));
+  db.demands.forEach(d=>{
+    root.append(h('div',{class:'item-static'},
+      h('strong',null,'« '+d.text+' »'),
+      h('p',{class:'muted'},(d.budget?'Budget max. '+fcfa(d.budget):'Budget libre')+' · '+d.city+' · '+ago(d.ts)),
+      h('div',{class:'row between'},
+        h('span',{class:'badge blue'},d.offers+' offres'),
+        h('button',{type:'button',class:'btn small',on:{click:()=>{d.offers++;save();openSheet('Proposer une offre',contactBox(d.phone,'Contacter '+d.name));render();}}},'Je propose'))));
+  });
+  return root;
+}
+
+/* ---------- Vue : Vendre ---------- */
+function viewSell(){
+  const root=h('div',{class:'stack'});
+  root.append(h('h1',null,'Publier une annonce'),h('p',{class:'muted'},'Gratuit pour les particuliers. Ajoutez une photo nette et un prix en FCFA.'));
+  const title=h('input',{type:'text',placeholder:'Ex. : Parure de draps coton'});
+  const cat=h('select',null,CATS.map(c=>h('option',{value:c.id},c.name)));
+  const price=h('input',{type:'number',placeholder:'25000'});
+  const status=h('select',null,Object.entries(STATUS).map(([k,v])=>h('option',{value:k},v)));
+  const geo=geoSelects({prov:'Estuaire'});
+  const quartier=h('input',{type:'text',placeholder:'Ex. : Akébé'});
+  const desc=h('textarea',{placeholder:'État, caractéristiques, livraison...'});
+  const file=h('input',{type:'file',accept:'image/jpeg,image/png,image/webp'});
+  const preview=h('div',{class:'hint'},'Aucune photo sélectionnée.');
+  const err=fieldErr();
+  let photo=null;
+  file.addEventListener('change',()=>{
+    if(!file.files[0])return;
+    readPhoto(file.files[0]).then(url=>{photo=url;preview.replaceChildren(h('img',{src:url,style:'max-width:150px;border-radius:10px'}));}).catch(e=>showErr(err,e.message));
+  });
+  root.append(h('form',{class:'panel',novalidate:true,on:{submit:e=>{
+    e.preventDefault();
+    if(title.value.trim().length<3) return showErr(err,'Titre trop court.');
+    if(!price.value||Number(price.value)<0) return showErr(err,'Prix invalide.');
+    ensureAuth(()=>{
+      const u=curUser();
+      db.listings.unshift({id:uid(),title:title.value.trim(),price:Math.round(Number(price.value)),cat:cat.value,province:geo.ps.value,city:geo.cs.value,quartier:quartier.value.trim(),status:status.value,desc:desc.value.trim(),photo,sellerName:u.name,phone:u.phone,sponsored:false,featured:false,ts:Date.now(),mine:true});
+      save(); go('accueil'); toast('Annonce publiée !');
+    });
+  }}},
+    field('Titre du produit',title),
+    h('div',{class:'grid2'},field('Catégorie',cat),field('Prix (FCFA)',price)),
+    field('Disponibilité',status),
+    h('div',{class:'grid2'},field('Province',geo.ps),field('Ville',geo.cs)),
+    field('Quartier',quartier),
+    field('Description',desc),
+    field('Photo du produit',file),
+    preview,err,
+    h('button',{type:'submit',class:'btn block'},'Publier gratuitement')));
+  return root;
+}
+
+/* ---------- Vue : Boutiques & Partenaires ---------- */
+function viewShops(){
+  const root=h('div',{class:'stack'});
+  root.append(h('h1',null,'Boutiques & Partenaires'),h('p',{class:'muted'},'Sociétés partenaires officielles compatibles Séquestre et vitrines professionnelles.'));
+  root.append(h('div',{class:'plans'},
+    h('div',{class:'plan hi'},
+      h('span',{class:'metal-badge'},'Acheteurs'),
+      h('h3',null,'Abonnement Séquestre'),
+      h('div',{class:'price num'},'2 500 ',h('small',null,'FCFA / mois')),
+      h('ul',null,h('li',null,'Fonds bloqués jusqu’à réception'),h('li',null,'Suivi intégral du colis'),h('li',null,'Protection contre le vol & litiges')),
+      h('button',{type:'button',class:'btn metal',on:{click:()=>ensureAuth(()=>startPayment({label:CATALOG.sub_buyer.label,amount:CATALOG.sub_buyer.amount,onPaid:()=>{const u=curUser();u.subscribed=true;u.subUntil=Date.now()+30*DAY;}}))}},isSub()?'Prolonger (30 j)':'S’abonner')),
+    h('div',{class:'plan'},
+      h('span',{class:'badge blue'},'Vendeurs'),
+      h('h3',null,'Boutique Pro'),
+      h('div',{class:'price num'},'5 000 ',h('small',null,'FCFA / mois')),
+      h('ul',null,h('li',null,'Vitrine permanente'),h('li',null,'Gestion des stocks'),h('li',null,'Badge Vendeur Pro')),
+      h('button',{type:'button',class:'btn ghost',on:{click:()=>ensureAuth(()=>startPayment({label:CATALOG.pro.label,amount:CATALOG.pro.amount}))}},'Ouvrir une boutique')),
+    h('div',{class:'plan'},
+      h('span',{class:'badge ok'},'Sociétés'),
+      h('h3',null,'Partenaire Premium'),
+      h('div',{class:'price num'},'10 000 ',h('small',null,'FCFA / mois')),
+      h('ul',null,h('li',null,'Ventes éligibles Séquestre'),h('li',null,'Badge Partenaire Officiel'),h('li',null,'Mise en tête de liste')),
+      h('button',{type:'button',class:'btn blue',on:{click:()=>ensureAuth(()=>startPayment({label:CATALOG.premium.label,amount:CATALOG.premium.amount}))}},'Devenir Partenaire'))));
+
+  root.append(h('h2',null,'Sociétés Partenaires & Boutiques'));
+  db.shops.forEach(s=>{
+    root.append(h('div',{class:'item-static'},
+      h('div',{class:'row between'},
+        h('strong',null,s.name),
+        h('div',{class:'row'},s.partner?h('span',{class:'badge gold'},'★ Partenaire'):null,s.verified?h('span',{class:'badge ok'},'Vérifiée'):null)),
+      h('p',{class:'muted'},s.province+', '+s.city+' — '+s.desc)));
+  });
+  return root;
+}
+
+/* ---------- Vue : Compte & Suivi Séquestre ---------- */
+function viewAccount(){
+  const root=h('div',{class:'stack'});
+  const u=curUser();
+  root.append(h('h1',null,'Mon Compte & Suivi'));
+
+  if(!u){
+    root.append(h('div',{class:'panel'},
+      h('p',null,'Connectez-vous avec votre identifiant et votre mot de passe pour suivre vos commandes en séquestre et gérer vos annonces.'),
+      h('div',{class:'row'},
+        h('button',{type:'button',class:'btn',on:{click:()=>openAuthModal('login')}},'Se connecter'),
+        h('button',{type:'button',class:'btn ghost',on:{click:()=>openAuthModal('register')}},'Créer un compte'))));
+  }else{
+    const sub=isSub();
+    root.append(h('div',{class:'panel'},
+      h('div',{class:'row between'},
+        h('div',null,h('strong',null,u.name+' (@'+u.username+')'),h('p',{class:'muted num'},'+241 '+fmtPhone(u.phone))),
+        h('button',{type:'button',class:'btn ghost small',on:{click:()=>{db.currentUser=null;save();render();toast('Déconnecté');}}},'Déconnexion')),
+      sub
+        ?h('div',{class:'notice ok'},'🛡️ ',h('strong',null,'Abonnement Séquestre ACTIF'),' jusqu’au '+dateFr(u.subUntil)+'. Toutes vos commandes sont protégées.')
+        :h('div',{class:'notice warn'},'⚠️ ',h('strong',null,'Compte Gratuit (Non-Abonné).'),' Activez l’abonnement pour bloquer vos paiements jusqu’à réception du colis.'),
+      !sub?h('button',{type:'button',class:'btn metal',on:{click:()=>startPayment({label:CATALOG.sub_buyer.label,amount:CATALOG.sub_buyer.amount,onPaid:()=>{u.subscribed=true;u.subUntil=Date.now()+30*DAY;}})}},'Activer l’Abonnement Séquestre (2 500 FCFA/mois)'):null));
+
+    /* Suivi intégral des commandes Séquestre */
+    const myOrders=db.orders.filter(o=>o.buyer===u.username);
+    root.append(h('h2',null,'Mes Commandes & Séquestre ('+myOrders.length+')'));
+    if(!myOrders.length){
+      root.append(h('p',{class:'muted'},'Aucune commande sécurisée en cours. Choisissez un produit à l’accueil et cliquez sur « Commander ».'));
+    }
+    myOrders.forEach(o=>{
+      const stLabel=o.step===1?'🔒 Fonds bloqués en séquestre':o.step===2?'🚚 Colis en cours de livraison':o.step===3?'✅ Colis reçu — Fonds versés au vendeur':'⚠️ Litige ouvert — Fonds gelés';
+      const stCls=o.step===3?'ok':o.step===-1?'bad':'blue';
+      root.append(h('div',{class:'item-static'},
+        h('div',{class:'row between'},h('strong',null,o.title),h('strong',{class:'num'},fcfa(o.price))),
+        h('div',{class:'row between'},h('span',{class:'muted'},o.id+' · '+o.seller),h('span',{class:'badge '+stCls},stLabel)),
+        h('p',{class:'hint'},'Livraison : '+o.address+' · Payé via '+o.op+' ('+o.ref+')'),
+        h('div',{class:'steps'},
+          h('div',{class:'step done'},'1. Payé'),
+          h('div',{class:'step '+(o.step>=1?'done':'')},'2. Bloqué'),
+          h('div',{class:'step '+(o.step>=2?'done':o.step===1?'curr':'')},'3. Livraison'),
+          h('div',{class:'step '+(o.step===3?'done':'')},'4. Libéré')),
+        o.step===1?h('div',{class:'row'},
+          h('button',{type:'button',class:'btn blue small',on:{click:()=>{o.step=2;save();render();toast('Statut mis à jour : Colis en route');}}},'Simuler : Colis expédié'),
+          h('button',{type:'button',class:'btn metal small',on:{click:()=>{o.step=3;save();render();toast('Réception validée : fonds libérés vers '+o.seller);}}},'✅ J’ai reçu mon colis — Libérer les fonds')):null,
+        o.step===2?h('div',{class:'row'},
+          h('button',{type:'button',class:'btn metal small',on:{click:()=>{o.step=3;save();render();toast('Réception validée : fonds libérés vers '+o.seller);}}},'✅ J’ai reçu mon colis — Libérer les fonds'),
+          h('button',{type:'button',class:'btn danger small',on:{click:()=>{o.step=-1;save();render();toast('Litige ouvert : argent maintenu bloqué');}}},'Signaler un problème')):null));
+    });
+  }
+
+  /* Historique Paiements */
+  root.append(h('h2',null,'Historique Paiements Mobile Money'));
+  if(!db.payments.length) root.append(h('p',{class:'muted'},'Aucun paiement enregistré.'));
+  db.payments.forEach(p=>root.append(h('div',{class:'item-static'},
+    h('div',{class:'row between'},h('strong',null,p.label),h('strong',{class:'num'},fcfa(p.amount))),
+    h('div',{class:'row between'},h('span',{class:'muted'},p.op+' · +241 '+p.masked+' · '+p.ref),h('span',{class:'badge '+(p.status==='ok'?'ok':'bad')},p.status==='ok'?'Confirmé':'Refusé')))));
+
+  /* Modération */
+  const openRep=db.reports.filter(r=>!r.done);
+  if(openRep.length){
+    root.append(h('h2',null,'Modération ('+openRep.length+')'));
+    openRep.forEach(r=>{
+      const l=db.listings.find(x=>x.id===r.listingId);
+      root.append(h('div',{class:'item-static'},
+        h('strong',null,l?l.title:'Annonce'),
+        h('div',{class:'row'},
+          l?h('button',{type:'button',class:'btn danger small',on:{click:()=>{l.removed=true;r.done=true;save();render();toast('Annonce retirée');}}},'Retirer'):null,
+          h('button',{type:'button',class:'btn ghost small',on:{click:()=>{r.done=true;save();render();}}},'Ignorer'))));
+    });
+  }
+  return root;
+}
+
+/* ---------- Navigation ---------- */
+const ICONS={
+  accueil:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
+  'je-cherche':'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  vendre:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  boutiques:'<path d="M4 9l1-5h14l1 5"/><path d="M5 12v8h14v-8"/>',
+  compte:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>'
+};
+const TABS=[['accueil','Accueil'],['je-cherche','Je cherche'],['vendre','Vendre'],['boutiques','Partenaires'],['compte','Compte']];
+const VIEWS={accueil:viewHome,'je-cherche':viewSeek,vendre:viewSell,boutiques:viewShops,compte:viewAccount};
+const route=()=>{const k=(location.hash||'#accueil').slice(1);return VIEWS[k]?k:'accueil';};
+function go(k){if(route()===k)render();else location.hash='#'+k;window.scrollTo(0,0);}
+
+function renderTopAuth(){
+  const box=$('#top-auth'); box.replaceChildren();
+  const u=curUser();
+  if(!u){
+    box.append(h('button',{type:'button',class:'pill-status',on:{click:()=>openAuthModal('login')}},'Connexion'));
+  }else{
+    box.append(h('button',{type:'button',class:'pill-status'+(isSub()?' pro':''),on:{click:()=>go('compte')}},
+      isSub()?'🛡️ Abonné':'@'+u.username));
+  }
+}
+function render(){
+  const k=route();
+  renderTopAuth();
+  $('#view').replaceChildren(VIEWS[k]());
+  const nav=$('#tabs'); nav.replaceChildren();
+  TABS.forEach(([id,label])=>{
+    const a=h('a',{href:'#'+id,'aria-current':id===k?'page':false});
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24'); svg.innerHTML=ICONS[id];
+    a.append(svg,label); nav.append(a);
+  });
+}
+window.addEventListener('hashchange',()=>{closeSheet();render();window.scrollTo(0,0);});
+render();
+})();
+</script>
+</body>
+</html>
